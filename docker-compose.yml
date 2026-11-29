@@ -1,0 +1,14 @@
+services:
+  bolkhata:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bolkhata-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - WISPR_API_KEY=${WISPR_API_KEY:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+    restart: unless-stopped
